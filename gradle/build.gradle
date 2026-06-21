@@ -1,0 +1,42 @@
+plugins {
+    id 'application'
+}
+
+group 'com.css'
+version '1.0'
+
+apply plugin: "java"
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // https://picocli.info/
+    implementation 'info.picocli:picocli:4.7.7'
+    // https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.21.0'
+    implementation 'com.squareup.okhttp3:okhttp:5.3.2'
+    implementation 'org.slf4j:slf4j-jdk14:2.0.17'
+}
+
+ext {
+    javaMainClass = "com.css.challenge.Main"
+}
+
+application {
+    mainClass.set(javaMainClass)
+}
+
+// Deterministic unit tests + concurrency stress test for the kitchen (no test framework
+// dependency; plain assertions). Run with: ./gradlew kitchenTest
+tasks.register('kitchenTest', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.css.challenge.kitchen.KitchenTest'
+}
